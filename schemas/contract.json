@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Contract Schema",
+  "description": "Pre-built schema for extracting data from contracts and agreements",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Contract title or type"
+    },
+    "parties": {
+      "type": "array",
+      "description": "Parties involved in the contract",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "role": { "type": "string", "description": "e.g., Landlord, Tenant, Buyer, Seller" },
+          "address": { "type": "string" }
+        }
+      }
+    },
+    "effective_date": {
+      "type": "string",
+      "description": "Contract start date in ISO 8601 format"
+    },
+    "expiration_date": {
+      "type": "string",
+      "description": "Contract end date in ISO 8601 format"
+    },
+    "terms": {
+      "type": "array",
+      "description": "Key terms and conditions",
+      "items": { "type": "string" }
+    },
+    "obligations": {
+      "type": "array",
+      "description": "Obligations of each party",
+      "items": {
+        "type": "object",
+        "properties": {
+          "party": { "type": "string" },
+          "obligation": { "type": "string" }
+        }
+      }
+    },
+    "payment_terms": {
+      "type": "string",
+      "description": "Payment schedule or terms"
+    },
+    "total_value": {
+      "type": "number",
+      "description": "Total contract value"
+    },
+    "governing_law": {
+      "type": "string",
+      "description": "Jurisdiction or governing law"
+    },
+    "signatures": {
+      "type": "array",
+      "description": "Signatories",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "title": { "type": "string" },
+          "date": { "type": "string" }
+        }
+      }
+    }
+  }
+}

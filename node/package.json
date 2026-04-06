@@ -1,0 +1,13 @@
+{
+  "name": "scoutextract-examples",
+  "version": "1.0.0",
+  "description": "ScoutExtract API examples for Node.js",
+  "type": "module",
+  "scripts": {
+    "invoice": "node extract_invoice.js",
+    "pdf": "node extract_pdf.js",
+    "custom": "node custom_schema.js"
+  },
+  "keywords": ["scoutextract", "document-extraction", "pdf-parser", "ocr", "ai"],
+  "license": "MIT"
+}

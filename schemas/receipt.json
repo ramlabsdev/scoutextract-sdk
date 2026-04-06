@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Receipt Schema",
+  "description": "Pre-built schema for extracting data from purchase receipts",
+  "type": "object",
+  "properties": {
+    "store_name": {
+      "type": "string",
+      "description": "Name of the store or merchant"
+    },
+    "store_address": {
+      "type": "string",
+      "description": "Store address"
+    },
+    "date": {
+      "type": "string",
+      "description": "Transaction date in ISO 8601 format"
+    },
+    "time": {
+      "type": "string",
+      "description": "Transaction time"
+    },
+    "items": {
+      "type": "array",
+      "description": "List of purchased items",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "quantity": { "type": "number" },
+          "price": { "type": "number" }
+        }
+      }
+    },
+    "subtotal": {
+      "type": "number",
+      "description": "Subtotal before tax"
+    },
+    "tax": {
+      "type": "number",
+      "description": "Tax amount"
+    },
+    "total": {
+      "type": "number",
+      "description": "Total amount paid"
+    },
+    "payment_method": {
+      "type": "string",
+      "description": "Payment method (e.g., Visa *4521, Cash)"
+    },
+    "currency": {
+      "type": "string",
+      "description": "Currency code"
+    }
+  }
+}
